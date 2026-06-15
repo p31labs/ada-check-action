@@ -1,0 +1,21 @@
+{
+  "name": "ada-check-action",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "npx esbuild src/index.ts --bundle --platform=node --outfile=dist/index.js",
+    "package": "npx ncc build src/index.ts -o dist"
+  },
+  "dependencies": {
+    "axe-playwright": "^2.1.0",
+    "playwright": "^1.52.0",
+    "@actions/core": "^1.11.1",
+    "@actions/github": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "@vercel/ncc": "^0.38.0"
+  }
+}

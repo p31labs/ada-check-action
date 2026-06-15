@@ -1,0 +1,25 @@
+name: 'ADA Compliance Checker'
+description: 'Checks your web application for WCAG 2.2 accessibility violations using axe-core'
+author: 'P31 Labs'
+branding:
+  icon: 'shield'
+  color: 'blue'
+inputs:
+  url:
+    description: 'URL to scan'
+    required: true
+  wcag-version:
+    description: 'WCAG version (2.1 or 2.2)'
+    required: false
+    default: '2.2'
+  level:
+    description: 'Compliance level (A, AA, AAA)'
+    required: false
+    default: 'AA'
+  fail-on-error:
+    description: 'Fail the action if any errors are found'
+    required: false
+    default: 'true'
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
